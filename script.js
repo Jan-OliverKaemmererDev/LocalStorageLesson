@@ -32,6 +32,9 @@ function saveToLocalStorage(){
 function getFromLocalStorage() {
                                 // Mit getItem hole ich mir etwas aus dem localStorage. Ich brauche den key um den value zu bekommen
     let myArr = JSON.parse(localStorage.getItem("myData")); // Mit JSON.parse mache ich aus einem String wieder ein Array oder Objekt
+    if (myArr == null) {
+        return; // Wenn im localStorage noch nichts gespeichert ist, dann soll die Funktion hier enden
+    }
     myData = myArr; // Den array myData mit dem aus dem localStorage überschreiben
 }
 
